@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Cesar + Ariele</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(45deg, #ff8fb1, #ffb3d9, #ffd6e8, #ffa3c0);
+        background-size: 400% 400%;
+        animation: fundo 10s ease infinite;
+        font-family: Arial, sans-serif;
+        cursor: pointer;
+    }
+
+    @keyframes fundo {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .titulo {
+        font-size: 55px;
+        color: #fff;
+        font-weight: bold;
+        text-align: center;
+        text-shadow: 0 0 25px #ff0066;
+        animation: pulsar 2.5s infinite alternate;
+        pointer-events: none;
+    }
+
+    @keyframes pulsar {
+        0% { transform: scale(1); }
+        100% { transform: scale(1.10); }
+    }
+
+    /* corações subindo */
+    .coracao-subindo {
+        position: absolute;
+        bottom: -40px;
+        color: #ff004c;
+        font-size: 30px;
+        opacity: 0.8;
+        animation: subir 5s linear infinite;
+    }
+
+    @keyframes subir {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-120vh); opacity: 0; }
+    }
+
+    /* coração no clique */
+    .click-heart {
+        position: absolute;
+        font-size: 40px;
+        color: #ff003c;
+        animation: explodir 1s ease-out forwards;
+        pointer-events: none;
+        text-shadow: 0 0 12px #ff7090;
+    }
+
+    @keyframes explodir {
+        0% { transform: scale(0.5); opacity: 1; }
+        100% { transform: scale(2); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Música romântica -->
+<audio id="musica">
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<div class="titulo">
+    Cesar + Ariele <br>
+    ❤️ Melhor casal do ano ❤️
+</div>
+
+<script>
+    // Música toca no primeiro clique
+    let musicaTocando = false;
+
+    document.addEventListener("click", function(e) {
+        const audio = document.getElementById("musica");
+
+        if (!musicaTocando) {
+            audio.play();
+            musicaTocando = true;
+        }
+
+        // Coração ao clicar
+        const heart = document.createElement("div");
+        heart.className = "click-heart";
+        heart.innerHTML = "💖";
+        heart.style.left = e.clientX + "px";
+        heart.style.top = e.clientY + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 1000);
+    });
+
+    // Corações subindo automaticamente
+    function criarCoracao() {
+        const c = document.createElement("div");
+        c.className = "coracao-subindo";
+        c.innerHTML = "❤️";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.fontSize = (20 + Math.random() * 35) + "px";
+        document.body.appendChild(c);
+
+        setTimeout(() => c.remove(), 5000);
+    }
+
+    setInterval(criarCoracao, 350);
+</script>
+
+</body>
+</html>
